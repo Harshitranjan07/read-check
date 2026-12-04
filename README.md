@@ -1,0 +1,34 @@
+English | [Español](README.es.md)
+
+# read-check
+
+Prove that a report was written after reading the *current* version of a file (rules, a spec, a checklist). The report cites a line such as `read 2026-02-01, sha 1a2b3c4d`; `read-check` compares that sha with the real file, and can tell a stale version from a wrong one using git history. File contents are never printed.
+
+## About the 8-character sha
+
+The short sha is a **freshness marker, not an integrity proof**. It tells you the author saw *this* version rather than an earlier one; 8 hex characters (32 bits) and SHA-1 are not meant to resist someone who deliberately forges a matching value. Use it to catch stale reads, not to authenticate people.
+
+## Install
+
+```sh
+git clone <this repo> && cd read-check && chmod +x bin/read-check
+```
+
+Python 3.8+ and git (only for `--history`). No dependencies.
+
+## Example
+
+```sh
+bin/read-check sha RULES.md                       # prints e.g. 1a2b3c4d
+bin/read-check check report.md RULES.md --history # exit 0 current, 3 stale, 1 wrong/missing
+```
+
+## Tests
+
+```sh
+bash tests/run.sh
+```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
